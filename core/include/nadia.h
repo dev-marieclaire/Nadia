@@ -18,7 +18,6 @@
 
 #include <platform/config.h>
 #include <platform/api.h>
-#include <nadia_strings.h>
 
 // Log severity levels, ordered from most to least verbose.
 // A message is printed only if its level is >= NADIA_CORE.log_level.
