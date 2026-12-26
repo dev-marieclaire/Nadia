@@ -6,19 +6,23 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 
-#include <graphics/img.h>
-
+#include <graphics/image.h>
+#include <platform/math/mathlib.h>
 
 class sprite_t
 {
     private:
-        SDL_Rect    render_area;    // Stores the area that the renderer is going to use to render the sprite.
-        SDL_Rect    frame;  // Defines what the sprite is currently showing, the logical sprite area.
-        img_t       *atlas; // The sprite's image.
+        // Atlas refers to the spritesheet image file that will be converted into a texture
+        // and be clipped at rendering time.
+        nadia_image_t *atlas;
 
-        // Self-explanatory, I think.
-        float       scale;
-        float       rotation_angle;
+        // Clip area. Indicates to the renderer which zone of the atlas must be copied in the framebuffer.
+        SDL_Rect        clip; // SDL Pollution here.
+        // Destination area. Indicates
+        SDL_Rect        frame; // Same here.
+
+        nadia_float_t   scale; // Scale factor.
+        nadia_float_t   rotation_angle; // Please use radians.
 
         int         base_w, base_h; // Base width and height, we'll apply scale over these variables.
         bool        flip_h;
@@ -26,13 +30,13 @@ class sprite_t
     public:
     // Getter zone.
         SDL_Point get_position()
-        { return {render_area.x, render_area.y}; }
+        { return {clip.x, clip.y}; }
 
         int get_width()
-        { return render_area.w; }
+        { return clip.w; }
 
         int get_height()
-        { return render_area.h; }
+        { return clip.h; }
 
         SDL_Point get_frame_position()
         { return {frame.x, frame.y}; }
@@ -46,12 +50,11 @@ class sprite_t
         // img_t *get_atlas()
         // { return atlas; }
 
-        float get_scale()
-        { return scale; }
+        nadia_float_t get_scale() { return scale; }
 
     // Setter zone.
         void position(int x, int y)
-        { render_area.x = x; render_area.y = y; };
+        { clip.x = x; clip.y = y; };
 
         void frame_position(int x, int y)
         { frame.x = x; frame.y = y; }
@@ -60,12 +63,16 @@ class sprite_t
         { frame.w = w; frame.h = h; }
 
         void dimensions(int w, int h)
-        { render_area.w = (frame.w = w) * scale; render_area.h = (frame.h = h) * scale; }
+        {
+            frame.w = w; frame.h = h;
+            clip.w = nadia_round_to_int(mulf(float_from_int(frame.w), scale));
+            clip.h = nadia_round_to_int(mulf(float_from_int(frame.h), scale));
+        }
 
         void flip_horizontally(bool flip)
         { flip_h = flip; }
 
-        void fScale(float factor);
+        void fScale(nadia_float_t factor);
 
         void iScale(int factor);
 
@@ -73,13 +80,14 @@ class sprite_t
 
         void set_frame_by_index(uint16_t frame_index, uint16_t frames_per_row = 0);
 
-        bool set_image(img_t *img);
+        bool set_image(nadia_image_t *img);
 
-        int render(SDL_Renderer *dest);
+        int render(nadia_renderer_t *dest); // To be re-implemented.
 
         sprite_t();
     
-        sprite_t(img_t *img, uint32_t w_px, uint32_t h_px);
+        // Image file, sprite's width and height.
+        sprite_t(nadia_image_t *image, uint16_t w, uint16_t h);
 };
 
 #endif // End of SPRITE_H
