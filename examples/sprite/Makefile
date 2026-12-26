@@ -1,4 +1,4 @@
-include ../../engine/Makefile
+include ../../core/Makefile
 
 NAME    = sprite
 SRC     = $(NAME).c
@@ -8,14 +8,14 @@ BIN     = $(OBJDIR)/$(NAME)$(EXT)
 
 .PHONY: all clean-example
 
-all: engine $(BIN)
+all: core $(BIN)
 
-engine:
-	$(MAKE) -C ../../engine all TARGET=$(TARGET)
+core:
+	$(MAKE) -C ../../core all TARGET=$(TARGET)
 
 $(BIN): $(SRC)
 	@mkdir -p $(OBJDIR)
-	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS) -L../../engine/lib -l$(LIB_NAME)
+	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS) -L../../build/lib -l$(LIB_NAME)
 
 clean: clean-example
 	rm -rf $(OBJDIR)

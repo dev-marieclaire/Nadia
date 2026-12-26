@@ -3,7 +3,7 @@ ifeq ($(TARGET),MODERN)
     ifeq ($(SDL_CFLAGS),)
         SDL_CFLAGS := -I/usr/include/SDL2 -D_REENTRANT
     endif
-    CFLAGS   += -D__MODERN__ $(SDL_CFLAGS)
+    CFLAGS   += -D__MODERN__ -DNADIA_MATH_FIXEDPOINT $(SDL_CFLAGS)
     CXXFLAGS += -D__MODERN__ $(SDL_CFLAGS)
     # For linking examples – add this so examples can link
     LDFLAGS  += $(shell pkg-config --libs sdl2 SDL2_image 2>/dev/null || echo -lSDL2 -lSDL2_image)
