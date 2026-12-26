@@ -31,9 +31,9 @@ typedef struct
     void (*destroy)(nadia_image_t *img);
 
     // Metadata accessors. All of them return 0 or NULL for a NULL image.
-    int         (*width)(const nadia_image_t *img);
-    int         (*height)(const nadia_image_t *img);
-    const char *(*name)(const nadia_image_t *img);
+    int         (*get_width)(const nadia_image_t *img);
+    int         (*get_height)(const nadia_image_t *img);
+    const char *(*get_name)(const nadia_image_t *img);
 } nadia_image_backend_t;
 
 extern nadia_image_backend_t NADIA_IMAGE;
