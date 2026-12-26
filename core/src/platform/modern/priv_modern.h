@@ -34,9 +34,4 @@ struct nadia_texture_t { SDL_Texture *texture; };
 struct nadia_renderer_t { SDL_Renderer *renderer; };
 struct nadia_window_t { SDL_Window *window; };
 
-// ---------------------------
-// 3. Input Private Structs (future-proof)
-// ---------------------------
-// struct nadia_input_t { ... };
-
 #endif // PRIV_MODERN_H
