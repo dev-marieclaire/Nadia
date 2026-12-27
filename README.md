@@ -1,6 +1,31 @@
 # Nadia Game Engine
 The goal of this project is to be a minimal game engine, where the final user can make its own modules and implementations to extend or improve the engine's functionality without waiting for an update, making it more versatile for a lot of types of games.
 
+```
+!! THIS PROJECT IS NOT IN HIATUS !!
+Unfortunately, I haven't found any other contributors yet and designing each
+module requires a lot of work behind and a lot of technical and historical
+research, since this engine takes a lot of hardware diversity into consideration.
+I'm making this project to complement my degree in IT, and as you might expect,
+time is often tight.
+
+Coding is actually the smallest part of the work, and I make efforts to document
+everything without assistance.
+
+In regard to generated code (or "assisted development tools", "LLMs", "agents"),
+they aren't really helpful, even if I try to make an "appropriate" use of it
+by specifying with detail what I want and how I want it to be, since it adds
+architectural complexity, making some sections of code barely readable for my
+current skill. Simplifying and correcting the generated code takes a lot of time
+and effort that I instead prefer to use to get better at coding and engineering
+software.
+
+That's why the pace of commits has slowed down significantly.
+
+Thanks.
+- Claire
+```
+
 ## Dependencies.
 This project uses C, C++, SDL2 and Allegro 4.2.2 xc currently (I'm planning on writing a custom graphic renderer for the future).
 
